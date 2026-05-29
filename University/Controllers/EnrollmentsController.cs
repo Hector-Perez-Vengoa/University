@@ -43,8 +43,8 @@ namespace University.Controllers
         // GET: Enrollments/Create
         public ActionResult Create()
         {
-            ViewBag.CourseID = new SelectList(db.Course, "CourseID", "Title");
-            ViewBag.StudentID = new SelectList(db.Student, "StudentID", "LastName");
+            ViewBag.CourseID = new SelectList(db.Course.Where(c => c.IsDeleted == false), "CourseID", "Title");
+            ViewBag.StudentID = new SelectList(db.Student.Where(s => s.IsDeleted == false), "StudentID", "LastName");
             return View();
         }
 
